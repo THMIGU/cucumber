@@ -2,9 +2,8 @@ use anyhow::Context;
 use hecs::World;
 
 use crate::{
-	core::transform::Transform,
 	error::AppResult,
-	game::components::texture::Texture,
+	game::components::{physics::Transform, texture::Texture},
 	graphics::{backend::wgpu_backend::WgpuBackend, camera::Camera, sprite::Sprite},
 };
 

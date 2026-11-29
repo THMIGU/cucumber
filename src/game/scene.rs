@@ -5,13 +5,14 @@ use hecs::World;
 use winit_input_map::InputMap;
 
 use crate::{
-	core::{input::Action, transform::Transform},
+	core::input::Action,
 	error::AppResult,
 	game::{
 		components::{
-			ChildOf, Speed,
+			ChildOf,
 			enemy::{Enemy, Follow},
 			gun::{Gun, TargetAngle},
+			physics::{Collider, Speed, Transform},
 			player::{Player, PlayerMovement},
 			texture::Texture,
 			velocity::Velocity,
@@ -47,6 +48,10 @@ impl Scene {
 				scale: (8.0, 12.0).into(),
 				rotation: 0.0,
 			},
+			Collider {
+				size: (8.0, 12.0).into(),
+				origin: (0.5625, 1.0).into(),
+			},
 			Velocity(Vec2::ZERO),
 			PlayerMovement(Vec2::ZERO),
 			Speed(1000.0),
@@ -75,6 +80,10 @@ impl Scene {
 					origin: (0.5, 1.0).into(),
 					scale: (7.5, 7.5).into(),
 					rotation: 0.0,
+				},
+				Collider {
+					size: (7.5, 7.5).into(),
+					origin: (0.5, 1.0).into(),
 				},
 				Velocity(Vec2::ZERO),
 				Follow(player),

@@ -8,8 +8,8 @@ use hecs::World;
 use winit_input_map::InputMap;
 
 use crate::{
-	core::{input::Action, transform::Transform},
-	game::components::{ChildOf, gun::TargetAngle},
+	core::input::Action,
+	game::components::{ChildOf, gun::TargetAngle, physics::Transform},
 };
 
 pub fn lerp_angle(from: f32, to: f32, t: f32) -> f32 {
@@ -48,7 +48,7 @@ pub fn gun_movement(world: &mut World, dt: Duration) {
 		.iter()
 	{
 		if let Ok(parent_transform) = world.get::<&Transform>(parent.0) {
-			let offset = Vec2::new(0.5, -6.0);
+			let offset = Vec2::new(0.0, -6.0);
 			let lerp_speed = 50.0;
 			transform.position = transform
 				.position

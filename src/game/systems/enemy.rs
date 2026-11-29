@@ -2,9 +2,10 @@ use std::time::Duration;
 
 use hecs::World;
 
-use crate::{
-	core::transform::Transform,
-	game::components::{Speed, enemy::Follow, velocity::Velocity},
+use crate::game::components::{
+	enemy::Follow,
+	physics::{Speed, Transform},
+	velocity::Velocity,
 };
 
 pub fn enemy_movement(world: &mut World, dt: Duration) {

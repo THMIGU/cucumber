@@ -4,8 +4,12 @@ use hecs::World;
 use winit_input_map::InputMap;
 
 use crate::{
-	core::{input::Action, transform::Transform},
-	game::components::{Speed, player::PlayerMovement, velocity::Velocity},
+	core::input::Action,
+	game::components::{
+		physics::{Speed, Transform},
+		player::PlayerMovement,
+		velocity::Velocity,
+	},
 };
 
 pub fn player_input(world: &mut World, input: &InputMap<Action>) {
