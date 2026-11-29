@@ -9,6 +9,8 @@ use crate::{
 	error::AppResult,
 	game::{
 		components::{
+			child::ChildOf,
+			gun::{Gun, TargetAngle},
 			player::{Player, PlayerMovement, PlayerSpeed},
 			texture::Texture,
 			velocity::Velocity,
@@ -29,22 +31,36 @@ pub struct Scene {
 
 impl Scene {
 	pub fn new(wgpu: &mut WgpuBackend) -> AppResult<Self> {
-		let potato_texture = wgpu.create_texture(Some("potato"), "potato.png")?;
+		let red_texture = wgpu.create_texture(Some("red"), "red.png")?;
+		let shotgun_texture = wgpu.create_texture(Some("shotgun"), "shotgun.png")?;
 
 		let mut world = World::new();
 
-		world.spawn((
+		let player = world.spawn((
 			Player,
-			Texture(potato_texture),
+			Texture(red_texture),
 			Transform {
 				position: Vec2::ZERO,
-				origin: Vec2::splat(0.5),
-				scale: Vec2::splat(30.0),
+				origin: (0.5625, 1.0).into(),
+				scale: (8.0, 12.0).into(),
 				rotation: 0.0,
 			},
 			Velocity(Vec2::ZERO),
 			PlayerMovement(Vec2::ZERO),
-			PlayerSpeed(1200.0),
+			PlayerSpeed(1000.0),
+		));
+
+		world.spawn((
+			Gun,
+			Texture(shotgun_texture),
+			Transform {
+				position: Vec2::ZERO,
+				origin: (1.3, 0.4).into(),
+				scale: (17.0, 5.0).into(),
+				rotation: 0.0,
+			},
+			TargetAngle(0.0),
+			ChildOf(player),
 		));
 
 		let camera = Camera::new(Some("camera"));

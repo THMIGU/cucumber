@@ -7,8 +7,10 @@ pub enum Action {
 	Down,
 	Left,
 	Right,
-	LTrigger,
-	RTrigger,
+	RStickUp,
+	RStickDown,
+	RStickLeft,
+	RStickRight,
 }
 
 pub fn bindings() -> Vec<(Action, Vec<Vec<InputCode>>)> {
@@ -17,7 +19,9 @@ pub fn bindings() -> Vec<(Action, Vec<Vec<InputCode>>)> {
 		(Action::Down, KeyS, ArrowDown, DPadDown, LeftStickDown),
 		(Action::Left, KeyA, ArrowLeft, DPadLeft, LeftStickLeft),
 		(Action::Right, KeyD, ArrowRight, DPadRight, LeftStickRight),
-		(Action::LTrigger, LeftTrigger),
-		(Action::RTrigger, RightTrigger)
+		(Action::RStickUp, RightStickUp),
+		(Action::RStickDown, RightStickDown),
+		(Action::RStickLeft, RightStickLeft),
+		(Action::RStickRight, RightStickRight)
 	)
 }
