@@ -9,9 +9,10 @@ use crate::{
 	error::AppResult,
 	game::{
 		components::{
-			child::ChildOf,
+			ChildOf, Speed,
+			enemy::{Enemy, Follow},
 			gun::{Gun, TargetAngle},
-			player::{Player, PlayerMovement, PlayerSpeed},
+			player::{Player, PlayerMovement},
 			texture::Texture,
 			velocity::Velocity,
 		},
@@ -33,6 +34,7 @@ impl Scene {
 	pub fn new(wgpu: &mut WgpuBackend) -> AppResult<Self> {
 		let red_texture = wgpu.create_texture(Some("red"), "red.png")?;
 		let shotgun_texture = wgpu.create_texture(Some("shotgun"), "shotgun.png")?;
+		let goober_texture = wgpu.create_texture(Some("goober"), "goober.png")?;
 
 		let mut world = World::new();
 
@@ -47,7 +49,7 @@ impl Scene {
 			},
 			Velocity(Vec2::ZERO),
 			PlayerMovement(Vec2::ZERO),
-			PlayerSpeed(1000.0),
+			Speed(1000.0),
 		));
 
 		world.spawn((
@@ -62,6 +64,23 @@ impl Scene {
 			TargetAngle(0.0),
 			ChildOf(player),
 		));
+
+		for _ in 0..5 {
+			world.spawn((
+				Enemy,
+				Texture(goober_texture),
+				Transform {
+					position: (rand::random_range(-90.0..90.0), rand::random_range(-90.0..90.0))
+						.into(),
+					origin: (0.5, 1.0).into(),
+					scale: (7.5, 7.5).into(),
+					rotation: 0.0,
+				},
+				Velocity(Vec2::ZERO),
+				Follow(player),
+				Speed(500.0),
+			));
+		}
 
 		let camera = Camera::new(Some("camera"));
 

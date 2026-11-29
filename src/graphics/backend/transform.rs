@@ -18,9 +18,10 @@ impl GpuTransform {
 
 		let stride = size.div_ceil(alignment) * alignment;
 
+		let max_uniforms = 1024;
 		let buffer = device.create_buffer(&wgpu::BufferDescriptor {
 			label: Some("Transform Buffer"),
-			size: stride * 1024,
+			size: stride * max_uniforms,
 			usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
 			mapped_at_creation: false,
 		});

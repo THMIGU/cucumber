@@ -1,17 +1,33 @@
-use std::{f32::consts::TAU, time::Duration};
+use std::{
+	f32::consts::{PI, TAU},
+	time::Duration,
+};
 
 use glam::Vec2;
 use hecs::World;
+use winit_input_map::InputMap;
 
 use crate::{
-	core::transform::Transform,
-	game::components::{child::ChildOf, gun::TargetAngle},
+	core::{input::Action, transform::Transform},
+	game::components::{ChildOf, gun::TargetAngle},
 };
 
 pub fn lerp_angle(from: f32, to: f32, t: f32) -> f32 {
 	let diff = (to - from).rem_euclid(TAU);
 	let shortest_distance = (2.0 * diff).rem_euclid(TAU) - diff;
 	from + shortest_distance * t
+}
+
+pub fn gun_input(world: &mut World, input: &InputMap<Action>) {
+	for target in world.query_mut::<&mut TargetAngle>() {
+		let h_axis = input.axis(Action::RStickRight, Action::RStickLeft);
+		let v_axis = input.axis(Action::RStickDown, Action::RStickUp);
+
+		let vec: Vec2 = (h_axis, v_axis).into();
+		if vec.length() > 0.4 {
+			target.0 = v_axis.atan2(h_axis) + PI;
+		}
+	}
 }
 
 pub fn gun_movement(world: &mut World, dt: Duration) {

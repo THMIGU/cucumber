@@ -17,6 +17,7 @@ bytemuck = {
 }
 rust-embed = "8.14.0"
 pollster = "1.0.1"
+rand = "0.10.4"
 
 image = {
 	version = "0.25.10",
