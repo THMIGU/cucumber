@@ -15,9 +15,12 @@ use crate::{
 pub struct State {
 	window: Arc<Window>,
 	wgpu: WgpuBackend,
+
 	scene: Scene,
+
 	input: InputMap<Action>,
 	gilrs: Gilrs,
+
 	last_frame: Instant,
 }
 
@@ -52,10 +55,10 @@ impl State {
 	}
 
 	pub fn render(&mut self) -> AppResult {
-		self.window.request_redraw();
-
 		self.scene
 			.render(&mut self.wgpu)?;
+
+		self.window.request_redraw();
 
 		Ok(())
 	}

@@ -20,12 +20,11 @@ pub fn gun_movement(world: &mut World, dt: Duration) {
 	for (target, transform) in world.query_mut::<(&TargetAngle, &mut Transform)>() {
 		let lerp_speed = 15.0;
 		transform.rotation = lerp_angle(transform.rotation, target.0, delta * lerp_speed);
-
-		if transform.rotation.cos() < 0.0 {
-			transform.scale.y = -transform.scale.y.abs();
-		} else {
-			transform.scale.y = transform.scale.y.abs();
-		}
+		transform.scale.y = transform.scale.y.abs()
+			* transform
+				.rotation
+				.cos()
+				.signum();
 	}
 
 	for (parent, transform) in world
